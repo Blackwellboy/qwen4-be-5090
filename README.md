@@ -20,6 +20,10 @@ writing speed = tokens after the first / time from the first to the last token. 
 | Basalt (our previous 5090 setup), greedy | 442 | 345 | 382 | 323 |
 | Basalt, sampled | 431 | 340 | 361 | 334 |
 
+**Keep the n-gram table in memory.** The model reads its ~19 GB PLE n-gram table from disk every token through the page cache.
+If the cache drops it, decode speed halves (re-checked 7 Dec, 2 rounds, fresh prompts: 244 code / 164 prose cold, 717 / 368 warm).
+`serve.sh` starts `keep-warm.sh`, which re-reads those shards every 5 minutes; give the machine enough free RAM to hold them.
+
 **Long prompts** (`bench/longctx.py`, 8 requests per length: explain, code, story, JSON table), median tok/s and time to first word:
 
 | Prompt | qwengine | Basalt |
