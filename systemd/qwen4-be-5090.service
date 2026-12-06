@@ -1,0 +1,12 @@
+# Copy to ~/.config/systemd/user/, set the path, then: systemctl --user daemon-reload && systemctl --user enable --now qwen4-be-5090
+[Unit]
+Description=Qwen4 35B BE on RTX 5090 (qwengine + DFlash2)
+
+[Service]
+Type=simple
+ExecStart=/path/to/qwen4-be-5090/serve.sh
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target
