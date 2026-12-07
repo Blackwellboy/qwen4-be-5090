@@ -3,8 +3,9 @@
 Our uncensored Qwen4-35B-A3B ("Blackwell Edition", BE) served by [qwengine](https://github.com/satellitedown/qwengine) on a single
 RTX 5090, with the DFlash2 drafter and the full 524,288-token context in 32 GB.
 
-> **Status: private preview, 6 Dec 2026.** Weights: Hugging Face `BlackwellBoy/Qwen4-35B-A3B-BE-NVFP4` (private until release).
-> For a DGX Spark use the Basalt build instead (it is faster there): `qwen4-be-spark`.
+Weights: [BlackwellBoy/Qwen4-35B-A3B-BE-NVFP4](https://huggingface.co/BlackwellBoy/Qwen4-35B-A3B-BE-NVFP4) on Hugging Face.
+On a DGX Spark use [qwen4-be-spark](https://github.com/Blackwellboy/qwen4-be-spark) (one user) or
+[qwen4-be-spark-multi](https://github.com/Blackwellboy/qwen4-be-spark-multi) (several users) instead.
 
 ## Measured (one RTX 5090, one user, our model)
 
@@ -49,7 +50,7 @@ Linux x86_64, RTX 5090, NVIDIA driver 580 or newer, about 70 GB free disk, 64 GB
 read through the page cache).
 
 ```sh
-git clone <this repo> qwen4-be-5090 && cd qwen4-be-5090
+git clone https://github.com/Blackwellboy/qwen4-be-5090 && cd qwen4-be-5090
 ./setup.sh        # builds qwengine 8d8d559 with a private CUDA 13.4, downloads our weights and the DFlash2 drafter
 ./serve.sh        # OpenAI-compatible API on http://127.0.0.1:8004/v1, model "qwen4-be"
 ```
@@ -67,10 +68,5 @@ For several users at once use vLLM or Basalt.
 - **DFlash2 drafter** by RadixArk (`RadixArk/Qwen4-35B-A3B-Dflash2`), downloaded from their repo.
 - **Qwen** for Qwen4-35B-A3B; **p-e-w** for Heretic; **davetha** for the published Heretic trials; **NVIDIA** for Model Optimizer.
 - Blackwell Edition is BlackwellBoy's own build name, not an NVIDIA or Qwen release.
-
-## Limits of the model
-
-Not fully uncensored: it can still refuse or soften some answers. Refusal behaviour was removed, so it will answer things the
-original would not. You are responsible for how you use it.
 
 Scripts in this repo: Apache-2.0 (`LICENSE`).
