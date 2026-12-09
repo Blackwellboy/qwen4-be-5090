@@ -1,5 +1,8 @@
 # Qwen4 35B Blackwell Edition on one RTX 5090 (qwengine)
 
+> **Taking over this project?** See [HANDOFF.md](HANDOFF.md) ("Handoff for Aaron's agent").
+
+
 Our uncensored Qwen4-35B-A3B ("Blackwell Edition", BE) served by [qwengine](https://github.com/satellitedown/qwengine) on a single
 RTX 5090, drafting with Qwen's updated MTP head (7 Dec 2026), with the full 524,288-token context in 32 GB.
 
