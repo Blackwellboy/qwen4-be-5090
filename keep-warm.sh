@@ -2,7 +2,24 @@
 # Keep the model's PLE n-gram table (about 19 GB, read from disk on every token) in the page cache.
 # A cold cache halves decode speed (measured 7 Dec: 244 code / 164 prose cold, 717 / 368 warm).
 # usage: keep-warm.sh MODEL_DIR [SECONDS]   (reads the shards that hold the table, then every SECONDS, default 300)
-set -u
-D="${1:?model dir}"; S="${2:-300}"
-FILES=$(python3 -c "import json,sys; m=json.load(open(sys.argv[1]+'/model.safetensors.index.json'))['weight_map']; print(' '.join(sorted({sys.argv[1]+'/'+v for k,v in m.items() if 'ngram_embedding' in k})))" "$D")
-while true; do cat $FILES > /dev/null; sleep "$S"; done
+# Pass --once instead of SECONDS for a single warm-up.
+set -euo pipefail
+exec python3 - "${1:?model dir}" "${2:-300}" <<'PYTHON'
+import json, subprocess, sys, time
+from pathlib import Path
+
+model = Path(sys.argv[1]).resolve()
+interval = sys.argv[2]
+if interval != "--once" and (not interval.isdecimal() or int(interval) <= 0):
+    sys.exit("expected positive seconds or --once")
+with (model / "model.safetensors.index.json").open() as f:
+    weights = json.load(f)["weight_map"]
+files = sorted({model / v for k, v in weights.items() if "ngram_embedding" in k})
+if not files:
+    sys.exit("no ngram_embedding shards in model index")
+while True:
+    subprocess.run(["cat", "--", *files], stdout=subprocess.DEVNULL, check=True)
+    if interval == "--once":
+        break
+    time.sleep(int(interval))
+PYTHON
