@@ -4,7 +4,8 @@
 # usage: keep-warm.sh MODEL_DIR [SECONDS]   (reads the shards that hold the table, then every SECONDS, default 300)
 # Pass --once instead of SECONDS for a single warm-up.
 set -euo pipefail
-exec python3 - "${1:?model dir}" "${2:-300}" <<'PYTHON'
+# Keep the script name visible to process supervisors after exec.
+exec python3 - "${1:?model dir}" "${2:-300}" "$0" <<'PYTHON'
 import json, subprocess, sys, time
 from pathlib import Path
 
